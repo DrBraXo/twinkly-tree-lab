@@ -6,9 +6,16 @@ for your phone. An AI effect designer that makes a new effect from a few words i
 
 [Русская версия](README.ru.md) · Works with Twinkly Strings and other Twinkly lights mapped in 3D with the Twinkly app.
 
-| The One Ring | Dark Sight (Hunt: Showdown) | The Eye | Medium rare, by the AI designer |
-|:---:|:---:|:---:|:---:|
-| ![The One Ring circles the tree, its letters wake in fire](docs/previews/lotr_ring.gif) | ![Grey world, an orange bounty hunter walks around the tree](docs/previews/hunt_dark_sight.gif) | ![A burning eye at the top of the tree searches around it](docs/previews/lotr_eye.gif) | ![A steak's doneness rings in pink, then rosemary green](docs/previews/medium_rare.gif) |
+<table>
+<tr>
+<td align="center"><img src="docs/previews/lotr_ring.gif" width="300" alt="The One Ring circles the tree, its letters wake in fire"><br><b>The One Ring</b></td>
+<td align="center"><img src="docs/previews/hunt_dark_sight.gif" width="300" alt="Grey world, an orange bounty hunter walks around the tree"><br><b>Dark Sight (Hunt: Showdown)</b></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/previews/lotr_eye.gif" width="300" alt="A burning eye at the top of the tree searches around it"><br><b>The Eye</b></td>
+<td align="center"><img src="docs/previews/medium_rare.gif" width="300" alt="A steak's doneness rings in pink, then rosemary green"><br><b>Medium rare, by the AI designer</b></td>
+</tr>
+</table>
 
 The previews are drawn the way the web remote shows them: the real 3D LED map of a 400-LED Twinkly tree,
 slowly turning, back LEDs dimmed. The last one was made by the optional AI designer from a single message:

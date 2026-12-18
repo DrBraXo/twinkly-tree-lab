@@ -6,9 +6,16 @@
 
 [English version](README.md) · Подходит для Twinkly Strings и других гирлянд Twinkly с 3D-картой из приложения Twinkly.
 
-| Кольцо Всевластья | Тёмное зрение (Hunt: Showdown) | Око Саурона | Medium rare от ИИ-дизайнера |
-|:---:|:---:|:---:|:---:|
-| ![Кольцо обходит ёлку, на нём загораются огненные буквы](docs/previews/lotr_ring.gif) | ![Серый мир, оранжевый охотник идёт вокруг ёлки](docs/previews/hunt_dark_sight.gif) | ![Горящее Око на макушке ищет вокруг ёлки](docs/previews/lotr_eye.gif) | ![Розовые кольца прожарки сменяются зелёным розмарином](docs/previews/medium_rare.gif) |
+<table>
+<tr>
+<td align="center"><img src="docs/previews/lotr_ring.gif" width="300" alt="Кольцо обходит ёлку, на нём загораются огненные буквы"><br><b>Кольцо Всевластья</b></td>
+<td align="center"><img src="docs/previews/hunt_dark_sight.gif" width="300" alt="Серый мир, оранжевый охотник идёт вокруг ёлки"><br><b>Тёмное зрение (Hunt: Showdown)</b></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/previews/lotr_eye.gif" width="300" alt="Горящее Око на макушке ищет вокруг ёлки"><br><b>Око Саурона</b></td>
+<td align="center"><img src="docs/previews/medium_rare.gif" width="300" alt="Розовые кольца прожарки сменяются зелёным розмарином"><br><b>Medium rare от ИИ-дизайнера</b></td>
+</tr>
+</table>
 
 Превью нарисованы так же, как в веб-пульте: настоящая 3D-карта ёлки на 400 диодов, ёлка медленно вращается,
 задние диоды приглушены. Последний эффект ИИ-дизайнер сделал из одного сообщения: «сделай мне ёлку под медиум
