@@ -1,0 +1,24 @@
+{
+  "trees": [
+    {
+      "id": "living_room",
+      "title": "Гостиная",
+      "host": "192.168.1.50",
+      "layout": "living_room/layout.json",
+      "effects": [
+        {"id": "native_0", "native": 0, "title": "Встроенный эффект 1", "description": "Из прошивки ёлки: включается сразу, память не трогает", "group": "Twinkly встроенные"},
+        {"id": "native_1", "native": 1, "title": "Встроенный эффект 2", "description": "Из прошивки ёлки: включается сразу, память не трогает", "group": "Twinkly встроенные"},
+        {"id": "native_2", "native": 2, "title": "Встроенный эффект 3", "description": "Из прошивки ёлки: включается сразу, память не трогает", "group": "Twinkly встроенные"},
+        {"id": "native_3", "native": 3, "title": "Встроенный эффект 4", "description": "Из прошивки ёлки: включается сразу, память не трогает", "group": "Twinkly встроенные"},
+        {"id": "native_4", "native": 4, "title": "Встроенный эффект 5", "description": "Из прошивки ёлки: включается сразу, память не трогает", "group": "Twinkly встроенные"}
+      ],
+      "galleries": [
+        "living_room/library/index.json",
+        "living_room/presets/index.json",
+        "living_room/matt_parker_2020/index.json",
+        "living_room/matt_parker_2021/index.json",
+        "living_room/xled_plus/index.json"
+      ]
+    }
+  ]
+}

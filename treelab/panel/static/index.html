@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f14">
+<!--tree-head-->
+<title>Ёлки</title>
+<style>
+  :root {
+    --background: #0d0f14;
+    --surface: #171a22;
+    --surface-raised: #1f2330;
+    --border: #2a2f3d;
+    --text: #e9ecf3;
+    --text-muted: #8b93a7;
+    --accent: #f2b33d;
+    --accent-text: #1a1406;
+    --success: #5ccf8a;
+    --danger: #ff6b6b;
+    --question: #7fb2ff;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 4px 0 16px; }
+  h2.section { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 24px 0 10px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    flex: 1; padding: 10px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text-muted); font: inherit; cursor: pointer;
+  }
+  .tab[aria-selected="true"] { background: var(--surface-raised); color: var(--text); border-color: var(--accent); }
+  .status {
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    color: var(--text-muted); font-size: 14px;
+  }
+  .status strong { color: var(--text); font-weight: 600; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--text-muted); flex: none; }
+  .dot.on { background: var(--success); box-shadow: 0 0 8px var(--success); }
+  .dot.error { background: var(--danger); }
+  .power {
+    margin-left: auto; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface-raised); color: var(--text); font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .power.on { border-color: var(--success); }
+  .power:disabled { opacity: 0.5; cursor: default; }
+  .power + .refresh { margin-left: 0; }
+  .refresh { margin-left: auto; background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; }
+  .effects { display: grid; gap: 10px; }
+  .effect {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center;
+  }
+  .effect.playing { border-color: var(--success); }
+  .effect h3 { margin: 0; font-size: 17px; }
+  .effect p { margin: 0; color: var(--text-muted); font-size: 14px; grid-column: 1; }
+  .effect .meta { font-size: 13px; color: var(--text-muted); grid-column: 1; }
+  .effect .meta .now { color: var(--success); }
+  .effect details { grid-column: 1 / -1; font-size: 13px; color: var(--text-muted); }
+  .effect details a { color: var(--question); }
+  .actions { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-direction: column; gap: 8px; }
+  button.primary, button.secondary, button.ghost {
+    font: inherit; font-size: 15px; border-radius: 10px; padding: 9px 14px; cursor: pointer; min-width: 110px;
+  }
+  button.primary { background: var(--accent); color: var(--accent-text); border: none; font-weight: 600; }
+  button.secondary { background: var(--surface-raised); color: var(--text); border: 1px solid var(--border); }
+  button.ghost { background: none; color: var(--text-muted); border: 1px solid var(--border); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .progress { grid-column: 1 / -1; font-size: 14px; color: var(--accent); }
+  .progress.error { color: var(--danger); }
+  .note {
+    background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+    padding: 16px; color: var(--text-muted);
+  }
+  .hint { color: var(--text-muted); font-size: 13px; margin-top: 16px; }
+  .chat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+  .messages { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; padding: 2px; }
+  .messages:empty::before { content: attr(data-empty); color: var(--text-muted); font-size: 14px; }
+  .bubble { max-width: 88%; padding: 9px 12px; border-radius: 14px; font-size: 15px; white-space: pre-wrap; }
+  .bubble.user { align-self: flex-end; background: #2b3550; border-bottom-right-radius: 4px; }
+  .bubble.assistant { align-self: flex-start; background: var(--surface-raised); border-bottom-left-radius: 4px; }
+  .bubble.question { border-left: 3px solid var(--question); }
+  .bubble.error { border-left: 3px solid var(--danger); color: #ffc9c9; }
+  .bubble.info { color: var(--success); }
+  .bubble.draft { border-left: 3px solid var(--accent); }
+  .bubble .draft-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .bubble .draft-actions button { min-width: 0; padding: 7px 12px; font-size: 14px; }
+  .bubble .cost { display: block; margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+  .working { font-size: 14px; color: var(--accent); padding: 6px 2px; }
+  .composer { display: grid; gap: 8px; margin-top: 10px; }
+  .composer textarea {
+    width: 100%; min-height: 64px; resize: vertical; font: inherit; color: var(--text);
+    background: var(--background); border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+  }
+  .composer .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .composer .row button { flex: 1; }
+  .attachment { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px dashed var(--border); border-radius: 10px; }
+  .attachment img, .bubble img.thumb, .effect img.thumb { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; display: block; }
+  .bubble img.thumb { width: 140px; height: auto; max-height: 140px; margin-top: 6px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+  .swatch { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); }
+  .attachment button { background: none; border: none; color: var(--text-muted); font-size: 22px; cursor: pointer; }
+  .file-button {
+    position: relative; overflow: hidden; flex: 1; text-align: center; font-size: 15px; border-radius: 10px;
+    padding: 9px 14px; color: var(--text-muted); border: 1px solid var(--border); cursor: pointer;
+  }
+  .file-button.disabled { opacity: 0.45; pointer-events: none; }
+  .file-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .versions { grid-column: 1 / -1; display: grid; gap: 6px; margin-top: 6px; }
+  .version { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border-radius: 10px; background: var(--surface-raised); font-size: 14px; min-width: 0; }
+  .version.playing { outline: 1px solid var(--success); }
+  .version .label { flex: 1 1 100%; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+  .version .label small { color: var(--text-muted); white-space: nowrap; }
+  .version button { flex: 1 1 auto; min-width: 0; padding: 7px 8px; font-size: 13px; white-space: nowrap; }
+  @media (min-width: 640px) {
+    .version { flex-wrap: nowrap; }
+    .version .label { flex: 1 1 auto; }
+    .version button { flex: 0 0 auto; }
+  }
+  .effect { min-width: 0; }
+  .effect > * { min-width: 0; }
+  details.group { margin-top: 10px; }
+  details.group > summary { cursor: pointer; font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 8px 0; }
+  details.group > .effects { margin-top: 6px; }
+  .chat-base { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; color: var(--accent); }
+  .chat-base button { margin-left: auto; background: none; border: 1px solid var(--border); color: var(--text-muted); border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+  .budget { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--text-muted); }
+  .budget button { background: none; border: none; color: var(--question); font: inherit; cursor: pointer; padding: 0; }
+  dialog {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px; width: min(92vw, 420px);
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+  dialog header { display: flex; align-items: center; margin-bottom: 8px; }
+  dialog header h3 { margin: 0; font-size: 17px; }
+  dialog header button { margin-left: auto; background: none; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+  canvas { width: 100%; aspect-ratio: 3 / 4; background: #07080b; border-radius: 10px; display: block; }
+  .preview-caption { color: var(--text-muted); font-size: 13px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ёлки</h1>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <section id="tree"></section>
+  <p class="hint">«Включить» полностью очищает память ёлки (вместе с фильмами из приложения Twinkly) и заливает выбранный эффект, это до минуты.</p>
+</main>
+
+<dialog id="preview">
+  <header><h3 id="preview-title"></h3><button type="button" id="preview-close" aria-label="Закрыть">×</button></header>
+  <canvas id="preview-canvas" width="600" height="800"></canvas>
+  <p class="preview-caption" id="preview-caption"></p>
+</dialog>
+
+<script>
+"use strict";
+
+const FPS = 15;
+const POLL_MS = 1000;
+const LED_GAMMA = 2.2;
+const ROTATION_RADIANS_PER_SECOND = 0.35;
+const DOT_RADIUS = 9;
+const BACK_DOT_ALPHA = 0.35;
+const PREVIEW_NOTE = "Примерно: на экране по реальной карте диодов, ёлка медленно вращается.";
+
+const screenLevel = Array.from({ length: 256 }, (_, value) => Math.round(255 * Math.pow(value / 255, 1 / LED_GAMMA)));
+const layoutCache = new Map();
+let trees = [];
+const pinnedTreeId = document.querySelector('meta[name="panel-tree"]')?.content || null;
+let selectedTreeId = pinnedTreeId;
+let liveState = null;
+let liveError = null;
+let chat = null;
+let budget = null;
+let composerText = "";
+let attachment = null;
+const openGroups = new Set();
+const GALLERY_GROUPS = ["Пресеты", "Twinkly встроенные", "Matt Parker 2020", "Matt Parker 2021", "xled_plus"];
+const IMAGE_MAX_SIDE = 768;
+const IMAGE_QUALITY = 0.85;
+const PALETTE_SAMPLE_SIDE = 64;
+const PALETTE_COLORS = 6;
+const PALETTE_ITERATIONS = 12;
+let previewFrame = null;
+let powerPending = false;
+
+async function api(path, options) {
+  const response = await fetch(path, options);
+  const envelope = await response.json().catch(() => ({ ok: false, error: `HTTP ${response.status}` }));
+  if (!envelope.ok) throw Object.assign(new Error(envelope.error || `HTTP ${response.status}`), { status: response.status });
+  return envelope.data;
+}
+
+function post(path, body) {
+  return api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+}
+
+function element(tag, attributes = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) {
+    if (value === undefined || value === false) continue;
+    if (name === "text") node.textContent = value;
+    else if (name.startsWith("on")) node.addEventListener(name.slice(2), value);
+    else node.setAttribute(name, value === true ? "" : value);
+  }
+  for (const child of children) if (child !== null && child !== undefined) node.append(child);
+  return node;
+}
+
+function formatDuration(seconds) {
+  const whole = Math.round(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+}
+
+function rubles(value) {
+  return `${(value || 0).toFixed(2).replace(".", ",")} ₽`;
+}
+
+function selectedTree() {
+  return trees.find(tree => tree.id === selectedTreeId);
+}
+
+function renderTabs() {
+  const tabs = document.getElementById("tabs");
+  if (pinnedTreeId) {
+    tabs.hidden = true;
+    document.querySelector("main h1").textContent = selectedTree()?.title || "Ёлка";
+    return;
+  }
+  tabs.replaceChildren(...trees.map(tree => element("button", {
+    class: "tab", role: "tab", "aria-selected": String(tree.id === selectedTreeId), text: tree.title,
+    onclick: () => selectTree(tree.id),
+  })));
+}
+
+function refreshButton() {
+  return element("button", { class: "refresh", "aria-label": "Обновить", text: "↻", onclick: () => loadState() });
+}
+
+function powerButton(isOn) {
+  return element("button", {
+    class: `power ${isOn ? "" : "on"}`, text: isOn ? "⏻ Выкл" : "⏻ Вкл", disabled: powerPending,
+    "aria-label": isOn ? "Выключить ёлку" : "Включить ёлку",
+    onclick: () => switchPower(!isOn),
+  });
+}
+
+async function switchPower(turnOn) {
+  const tree = selectedTree();
+  powerPending = true;
+  render();
+  try {
+    liveState = await post(`/api/trees/${tree.id}/power`, { on: turnOn });
+    liveError = null;
+  } catch (error) {
+    alert(`Не получилось ${turnOn ? "включить" : "выключить"}: ${error.message}`);
+  }
+  powerPending = false;
+  render();
+}
+
+function statusLine() {
+  if (liveError) return element("div", { class: "status" }, [element("span", { class: "dot error" }), liveError, refreshButton()]);
+  if (!liveState) return element("div", { class: "status" }, ["Спрашиваю ёлку…"]);
+  if (liveState.busy) return element("div", { class: "status" }, [element("span", { class: "dot" }), "Ёлка занята заливкой", refreshButton()]);
+  const isOn = liveState.mode !== "off";
+  const parts = [element("span", { class: `dot ${isOn ? "on" : ""}` })];
+  if (!isOn) parts.push("Ёлка выключена");
+  else if (liveState.current) parts.push("Сейчас: ", element("strong", { text: liveState.current }));
+  else parts.push(`Режим: ${liveState.mode}`);
+  parts.push(powerButton(isOn), refreshButton());
+  return element("div", { class: "status" }, parts);
+}
+
+function installProgress(tree, effectId) {
+  const job = tree.job;
+  if (job.effect !== effectId || (job.status !== "running" && job.status !== "error")) return null;
+  const text = job.status === "running" ? `${job.message}…` : `Не вышло: ${job.message}`;
+  return element("div", { class: `progress ${job.status === "error" ? "error" : ""}`, text });
+}
+
+function isNative(effect) {
+  return effect.native !== null && effect.native !== undefined;
+}
+
+function nativeCard(tree, effect) {
+  const isRunning = tree.job.status === "running";
+  const isPlaying = liveState && liveState.mode === "effect" && liveState.effect === effect.native;
+  return element("article", { class: `effect ${isPlaying ? "playing" : ""}` }, [
+    element("h3", { text: effect.title }),
+    element("div", { class: "actions" }, [
+      element("button", { class: "primary", text: "Включить", disabled: isRunning, onclick: () => install(tree, effect) }),
+    ]),
+    element("p", { text: effect.description }),
+    element("div", { class: "meta" }, ["встроенный", isPlaying ? " · " : "", isPlaying ? element("span", { class: "now", text: "играет" }) : ""]),
+    installProgress(tree, effect.id),
+  ]);
+}
+
+function effectCard(tree, effect) {
+  if (isNative(effect)) return nativeCard(tree, effect);
+  const isRunning = tree.job.status === "running";
+  const isPlaying = liveState && liveState.mode === "movie" && liveState.current === effect.movie_name;
+  const meta = [formatDuration(effect.seconds)];
+  if (effect.generated) meta.push(` · ${effect.created} · ${rubles(effect.cost_rub)}`);
+  if (isPlaying) meta.push(" · ", element("span", { class: "now", text: "играет" }));
+  const buttons = [
+    element("button", { class: "primary", text: "Включить", disabled: isRunning, onclick: () => install(tree, effect) }),
+    element("button", { class: "secondary", text: "Превью",
+      onclick: () => openPreview(effect.title, `/api/trees/${tree.id}/effects/${effect.id}/movie`, tree) }),
+  ];
+  if (chatEnabled()) buttons.push(element("button", { class: "secondary", text: "Новая версия", disabled: chat && chat.status === "working",
+    onclick: () => startNewVersion(tree, effect) }));
+  if (effect.generated) buttons.push(element("button", { class: "ghost", text: "Удалить", onclick: () => removeEffect(tree, effect) }));
+  const versions = tree.effects.filter(other => other.base === effect.id).sort((first, second) => first.version - second.version);
+  let details = null;
+  if (effect.generated) {
+    const sources = (effect.sources || []).map(source => element("li", {}, [element("a", { href: source.url, target: "_blank", rel: "noopener", text: source.title || source.url })]));
+    details = element("details", {}, [
+      element("summary", { text: `Запрос: «${effect.wish}»` }),
+      effect.reference ? element("img", { class: "thumb", src: `/api/trees/${tree.id}/effects/${effect.id}/reference`, alt: "картинка-референс" }) : null,
+      effect.research_summary ? element("p", { text: effect.research_summary }) : null,
+      sources.length ? element("ul", {}, sources) : null,
+    ]);
+  }
+  return element("article", { class: `effect ${isPlaying ? "playing" : ""}` }, [
+    element("h3", { text: effect.title }),
+    element("div", { class: "actions" }, buttons),
+    element("p", { text: effect.description }),
+    element("div", { class: "meta" }, meta),
+    details,
+    versions.length ? element("div", { class: "versions" }, versions.map(version => versionRow(tree, version))) : null,
+    installProgress(tree, effect.id),
+    ...versions.map(version => installProgress(tree, version.id)),
+  ]);
+}
+
+function versionRow(tree, version) {
+  const isRunning = tree.job.status === "running";
+  const isPlaying = liveState && liveState.mode === "movie" && liveState.current === version.movie_name;
+  return element("div", { class: `version ${isPlaying ? "playing" : ""}` }, [
+    element("span", { class: "label" }, [`v${version.version} · ${version.description} `,
+      element("small", { text: `${formatDuration(version.seconds)}${isPlaying ? " · играет" : ""}` })]),
+    element("button", { class: "primary", text: "Включить", disabled: isRunning, onclick: () => install(tree, version) }),
+    element("button", { class: "secondary", text: "Превью",
+      onclick: () => openPreview(version.title, `/api/trees/${tree.id}/effects/${version.id}/movie`, tree) }),
+    chatEnabled() ? element("button", { class: "secondary", text: "Ещё версия", onclick: () => startNewVersion(tree, version) }) : null,
+    element("button", { class: "ghost", text: "Удалить", onclick: () => removeEffect(tree, version) }),
+  ]);
+}
+
+async function startNewVersion(tree, effect) {
+  try {
+    chat = await post(`/api/trees/${tree.id}/chats`, { base: effect.id });
+    localStorage.setItem(chatKey(tree.id), chat.id);
+    composerText = "";
+    attachment = null;
+  } catch (error) {
+    alert(error.message);
+    return;
+  }
+  render();
+  document.querySelector(".chat").scrollIntoView({ behavior: "smooth", block: "start" });
+  const box = document.querySelector(".composer textarea");
+  if (box) box.focus();
+}
+
+function chatMessage(message) {
+  const role = message.role === "user" ? "user" : "assistant";
+  const bubble = element("div", { class: `bubble ${role} ${message.kind}` }, [message.text]);
+  if (message.image) bubble.append(element("img", { class: "thumb", src: `/api/chats/${chat.id}/image`, alt: "картинка-референс" }));
+  if (message.kind === "draft" && chat.draft && message.version === chat.draft.version) {
+    const tree = selectedTree();
+    const isRunning = tree && tree.job.status === "running";
+    bubble.append(element("div", { class: "draft-actions" }, [
+      element("button", { class: "secondary", text: "Превью", onclick: () => openPreview(chat.draft.title, `/api/chats/${chat.id}/movie?v=${chat.draft.version}`, tree) }),
+      element("button", { class: "secondary", text: "Включить на ёлке", disabled: isRunning || chat.status === "working", onclick: playDraft }),
+      element("button", { class: "primary", text: chat.saved_id ? "Сохранено" : (chat.base ? "Сохранить версию" : "Сохранить"), disabled: Boolean(chat.saved_id) || chat.status === "working", onclick: saveDraft }),
+    ]));
+    if (tree && tree.job.effect === `draft_${chat.id}` && tree.job.status !== "idle") {
+      bubble.append(element("span", { class: "cost", text: tree.job.status === "running" ? `${tree.job.message}…` : tree.job.status === "error" ? `Не вышло: ${tree.job.message}` : "Играет на ёлке" }));
+    }
+  }
+  if (message.kind === "draft" && message.cost_rub !== undefined) {
+    bubble.append(element("span", { class: "cost", text: `Чат стоил пока ${rubles(message.cost_rub)}` }));
+  }
+  return bubble;
+}
+
+function chatSection() {
+  const isWorking = chat && chat.status === "working";
+  const messages = element("div", { class: "messages", "data-empty": "Опиши эффект: тему, настроение, что важно показать. Например: «вайб Hunt: Showdown» или «тихий снегопад в синем, без мигания»." },
+    chat ? chat.messages.map(chatMessage) : []);
+  const isEdit = Boolean(chat && chat.base);
+  const placeholder = isEdit ? "Что поменять? Например: другие цвета, быстрее, ярче, вращение"
+    : chat && chat.draft ? "Что поправить? Например: охотники крупнее, меньше красного" : "Какой эффект хочешь?";
+  const textarea = element("textarea", { placeholder, disabled: isWorking });
+  textarea.value = composerText;
+  textarea.addEventListener("input", () => { composerText = textarea.value; });
+  textarea.addEventListener("keydown", event => {
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) sendMessage(false);
+  });
+  const fileInput = element("input", { type: "file", accept: "image/*", disabled: isWorking, "aria-label": "Картинка-референс" });
+  fileInput.addEventListener("change", () => attachImage(fileInput.files[0]));
+  const composer = element("div", { class: "composer" }, [
+    attachment ? attachmentView() : null,
+    textarea,
+    element("div", { class: "row" }, [
+      element("button", { class: "primary", text: "Отправить", disabled: isWorking, onclick: () => sendMessage(false) }),
+      isEdit ? null : element("button", { class: "secondary", text: "Генерируй без вопросов", disabled: isWorking, onclick: () => sendMessage(true) }),
+      isEdit ? null : element("label", { class: `file-button ${isWorking ? "disabled" : ""}`, text: attachment ? "Другая картинка" : "Картинка" }, [fileInput]),
+    ]),
+  ]);
+  const footer = element("div", { class: "budget" }, [
+    element("span", { text: budget ? `Сегодня ${rubles(budget.spent_today_rub)} из ${rubles(budget.daily_limit_rub)} · эффект ≈ 10–15 ₽, правка ≈ 3–5 ₽` : "" }),
+    element("button", { text: "Новый чат", disabled: isWorking, onclick: newChat }),
+  ]);
+  const working = isWorking ? element("div", { class: "working", text: `${chat.step || "думаю"}…` }) : null;
+  const header = isEdit ? element("div", { class: "chat-base" }, [`Новая версия: ${chat.base.title}`,
+    element("button", { text: "Выйти из правки", disabled: isWorking, onclick: newChat })]) : null;
+  return element("div", { class: "chat" }, [header, messages, working, composer, footer]);
+}
+
+function renderTree() {
+  const tree = selectedTree();
+  const section = document.getElementById("tree");
+  if (!tree) return section.replaceChildren();
+  if (!tree.connected) return section.replaceChildren(element("div", { class: "note", text: tree.note }));
+  const library = tree.effects.filter(effect => !effect.generated && !GALLERY_GROUPS.includes(effect.group));
+  const generated = tree.effects.filter(effect => effect.generated && !effect.base);
+  const galleries = GALLERY_GROUPS.map(group => [group, tree.effects.filter(effect => effect.group === group)])
+    .filter(([, effects]) => effects.length);
+  const scrolled = section.querySelector(".messages");
+  const wasAtBottom = !scrolled || scrolled.scrollHeight - scrolled.scrollTop - scrolled.clientHeight < 40;
+  section.replaceChildren(...[
+    statusLine(),
+    chatEnabled() ? element("h2", { class: "section", text: "Новый эффект" }) : null,
+    chatEnabled() ? chatSection() : null,
+    generated.length ? element("h2", { class: "section", text: "Сгенерированные" }) : null,
+    generated.length ? element("div", { class: "effects" }, generated.map(effect => effectCard(tree, effect))) : null,
+    element("h2", { class: "section", text: "Библиотека" }),
+    element("div", { class: "effects" }, library.map(effect => effectCard(tree, effect))),
+    element("h2", { class: "section", text: "Галерея" }),
+    ...galleries.map(([group, effects]) => galleryGroup(tree, group, effects)),
+  ].filter(Boolean));
+  const messages = section.querySelector(".messages");
+  if (messages && wasAtBottom) messages.scrollTop = messages.scrollHeight;
+}
+
+function galleryGroup(tree, group, effects) {
+  const details = element("details", { class: "group", open: openGroups.has(group) }, [
+    element("summary", { text: `${group} · ${effects.length}` }),
+    element("div", { class: "effects" }, openGroups.has(group) ? effects.map(effect => effectCard(tree, effect)) : []),
+  ]);
+  details.addEventListener("toggle", () => {
+    if (details.open === openGroups.has(group)) return;
+    if (details.open) openGroups.add(group); else openGroups.delete(group);
+    renderTree();
+  });
+  return details;
+}
+
+function render() {
+  renderTabs();
+  renderTree();
+}
+
+async function loadTrees() {
+  trees = await api("/api/trees");
+  if (!selectedTreeId || !selectedTree()) selectedTreeId = (trees.find(tree => tree.connected) || trees[0]).id;
+}
+
+async function loadBudget() {
+  try { budget = await api("/api/budget"); } catch (error) { budget = null; }
+}
+
+async function loadState() {
+  const tree = selectedTree();
+  if (!tree || !tree.connected) return;
+  liveState = null;
+  liveError = null;
+  render();
+  try {
+    liveState = await api(`/api/trees/${tree.id}/state`);
+  } catch (error) {
+    liveError = error.message;
+  }
+  render();
+}
+
+function chatKey(treeId) {
+  return `twinkly-chat-${treeId}`;
+}
+
+function chatEnabled() {
+  return Boolean(budget && budget.enabled);
+}
+
+async function loadChat() {
+  const tree = selectedTree();
+  chat = null;
+  if (!tree || !tree.connected || !chatEnabled()) return;
+  const saved = localStorage.getItem(chatKey(tree.id));
+  if (saved) {
+    try { chat = await api(`/api/chats/${saved}`); } catch (error) { chat = null; }
+  }
+  if (!chat) await newChat();
+  if (chat && chat.status === "working") followChat();
+}
+
+async function newChat() {
+  const tree = selectedTree();
+  try {
+    chat = await post(`/api/trees/${tree.id}/chats`);
+    localStorage.setItem(chatKey(tree.id), chat.id);
+    composerText = "";
+  } catch (error) {
+    alert(error.message);
+  }
+  render();
+}
+
+async function sendMessage(generateNow) {
+  const text = composerText.trim();
+  if (!text && !generateNow && !attachment) return;
+  const body = { text, generate_now: generateNow };
+  if (attachment) Object.assign(body, { image: attachment.dataUrl, palette: attachment.palette });
+  try {
+    chat = await post(`/api/chats/${chat.id}/messages`, body);
+    composerText = "";
+    attachment = null;
+  } catch (error) {
+    if (error.status === 404) await newChat();
+    alert(error.message);
+    return;
+  }
+  render();
+  await followChat();
+}
+
+async function followChat() {
+  while (chat && chat.status === "working") {
+    await new Promise(resolve => setTimeout(resolve, POLL_MS));
+    try {
+      chat = await api(`/api/chats/${chat.id}`);
+    } catch (error) {
+      break;
+    }
+    renderTree();
+  }
+  await loadBudget();
+  renderTree();
+}
+
+async function saveDraft() {
+  try {
+    chat = await post(`/api/chats/${chat.id}/save`);
+    await loadTrees();
+  } catch (error) {
+    alert(error.message);
+  }
+  await loadBudget();
+  render();
+}
+
+async function playDraft() {
+  const tree = selectedTree();
+  if (!confirmWipe(tree)) return;
+  try {
+    tree.job = await post(`/api/chats/${chat.id}/play`);
+  } catch (error) {
+    alert(error.message);
+    return;
+  }
+  render();
+  await followJob(tree);
+}
+
+function foreignMovies(tree) {
+  if (!liveState || !liveState.movies) return [];
+  const known = new Set(tree.effects.map(effect => effect.movie_name));
+  if (chat && chat.draft) known.add(chat.draft.movie_name);
+  return liveState.movies.filter(name => !known.has(name));
+}
+
+function confirmWipe(tree) {
+  const foreign = foreignMovies(tree);
+  return !foreign.length || confirm(`На ёлке есть фильмы не из панели: ${foreign.join(", ")}. Они удалятся. Продолжить?`);
+}
+
+async function install(tree, effect) {
+  if (!isNative(effect) && !confirmWipe(tree)) return;
+  try {
+    tree.job = await post(`/api/trees/${tree.id}/play`, { effect: effect.id });
+  } catch (error) {
+    alert(error.message);
+    return;
+  }
+  render();
+  await followJob(tree);
+}
+
+async function removeEffect(tree, effect) {
+  if (!confirm(`Удалить «${effect.title}» из сгенерированных? Это насовсем.`)) return;
+  try {
+    await api(`/api/trees/${tree.id}/effects/${effect.id}`, { method: "DELETE" });
+    await loadTrees();
+  } catch (error) {
+    alert(error.message);
+  }
+  render();
+}
+
+async function followJob(tree) {
+  while (tree.job.status === "running") {
+    await new Promise(resolve => setTimeout(resolve, POLL_MS));
+    try {
+      tree.job = await api(`/api/trees/${tree.id}/job`);
+    } catch (error) {
+      tree.job = { ...tree.job, status: "error", message: error.message };
+    }
+    if (tree.id === selectedTreeId) renderTree();
+  }
+  if (tree.id === selectedTreeId) await loadState();
+}
+
+async function selectTree(treeId) {
+  selectedTreeId = treeId;
+  liveState = null;
+  liveError = null;
+  await loadChat();
+  render();
+  await loadState();
+}
+
+function attachmentView() {
+  return element("div", { class: "attachment" }, [
+    element("img", { src: attachment.dataUrl, alt: "картинка-референс" }),
+    element("div", { class: "swatches" }, attachment.palette.map(color =>
+      element("span", { class: "swatch", style: `background:${color.hex}`, title: `${color.hex} · ${Math.round(color.share * 100)}%` }))),
+    element("button", { "aria-label": "Убрать картинку", text: "×", onclick: () => { attachment = null; renderTree(); } }),
+  ]);
+}
+
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => { URL.revokeObjectURL(url); resolve(image); };
+    image.onerror = () => { URL.revokeObjectURL(url); reject(new Error("не получилось открыть картинку")); };
+    image.src = url;
+  });
+}
+
+function drawScaled(image, maxSide) {
+  const ratio = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(image.naturalWidth * ratio));
+  canvas.height = Math.max(1, Math.round(image.naturalHeight * ratio));
+  canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
+function toHex(color) {
+  return "#" + color.map(channel => Math.round(channel).toString(16).padStart(2, "0")).join("");
+}
+
+// Clusters over the whole picture, greys included: the brightest pixels alone give a cartoon palette.
+function measurePalette(image) {
+  const canvas = drawScaled(image, PALETTE_SAMPLE_SIDE);
+  const data = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+  const pixels = [];
+  for (let index = 0; index < data.length; index += 4) {
+    if (data[index + 3] > 128) pixels.push([data[index], data[index + 1], data[index + 2]]);
+  }
+  if (!pixels.length) return [];
+  const distance = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+  const centers = [pixels[Math.floor(pixels.length / 2)]];
+  while (centers.length < Math.min(PALETTE_COLORS, pixels.length)) {
+    centers.push(pixels.reduce((best, pixel) => {
+      const nearest = Math.min(...centers.map(center => distance(center, pixel)));
+      return nearest > best.score ? { pixel, score: nearest } : best;
+    }, { pixel: pixels[0], score: -1 }).pixel);
+  }
+  let counts = [];
+  for (let iteration = 0; iteration < PALETTE_ITERATIONS; iteration++) {
+    const sums = centers.map(() => [0, 0, 0]);
+    counts = centers.map(() => 0);
+    for (const pixel of pixels) {
+      let best = 0;
+      for (let index = 1; index < centers.length; index++) {
+        if (distance(centers[index], pixel) < distance(centers[best], pixel)) best = index;
+      }
+      counts[best] += 1;
+      sums[best][0] += pixel[0]; sums[best][1] += pixel[1]; sums[best][2] += pixel[2];
+    }
+    for (let index = 0; index < centers.length; index++) {
+      if (counts[index]) centers[index] = sums[index].map(sum => sum / counts[index]);
+    }
+  }
+  return centers.map((center, index) => ({ hex: toHex(center), share: counts[index] / pixels.length }))
+    .filter(color => color.share > 0).sort((first, second) => second.share - first.share);
+}
+
+async function attachImage(file) {
+  if (!file) return;
+  try {
+    const image = await loadImage(file);
+    attachment = {
+      dataUrl: drawScaled(image, IMAGE_MAX_SIDE).toDataURL("image/jpeg", IMAGE_QUALITY),
+      palette: measurePalette(image),
+    };
+  } catch (error) {
+    alert(error.message);
+  }
+  renderTree();
+}
+
+async function treeLayout(tree) {
+  if (!layoutCache.has(tree.id)) {
+    layoutCache.set(tree.id, fetch(`/api/trees/${tree.id}/layout`).then(response => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    }).catch(error => {
+      layoutCache.delete(tree.id);
+      throw error;
+    }));
+  }
+  return layoutCache.get(tree.id);
+}
+
+async function openPreview(title, movieUrl, tree) {
+  const dialog = document.getElementById("preview");
+  const caption = document.getElementById("preview-caption");
+  document.getElementById("preview-title").textContent = title;
+  caption.textContent = "Загружаю…";
+  dialog.showModal();
+  try {
+    const [layout, movie] = await Promise.all([
+      treeLayout(tree),
+      fetch(movieUrl).then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.arrayBuffer();
+      }),
+    ]);
+    caption.textContent = PREVIEW_NOTE;
+    playPreview(layout, new Uint8Array(movie));
+  } catch (error) {
+    caption.textContent = `Не загрузилось: ${error.message}`;
+  }
+}
+
+function playPreview(layout, movie) {
+  const canvas = document.getElementById("preview-canvas");
+  const context = canvas.getContext("2d");
+  const frameSize = layout.length * 3;
+  const frameCount = Math.floor(movie.length / frameSize);
+  const heights = layout.map(point => point[1]);
+  const bottom = Math.min(...heights);
+  const top = Math.max(...heights);
+  const margin = 40;
+  const scaleY = (canvas.height - 2 * margin) / (top - bottom);
+  const scaleX = (canvas.width - 2 * margin) / 2;
+  const started = performance.now();
+
+  stopPreview();
+  const draw = now => {
+    const elapsed = (now - started) / 1000;
+    const frame = Math.floor(elapsed * FPS) % frameCount;
+    const angle = elapsed * ROTATION_RADIANS_PER_SECOND;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const projected = layout.map(([x, y, z], index) => ({
+      index,
+      screenX: canvas.width / 2 + (x * cos + z * sin) * scaleX,
+      screenY: canvas.height - margin - (y - bottom) * scaleY,
+      depth: -x * sin + z * cos,
+    })).sort((first, second) => first.depth - second.depth);
+
+    context.fillStyle = "#07080b";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    const offset = frame * frameSize;
+    for (const point of projected) {
+      const base = offset + point.index * 3;
+      context.globalAlpha = point.depth < 0 ? BACK_DOT_ALPHA : 1;
+      context.fillStyle = `rgb(${screenLevel[movie[base]]},${screenLevel[movie[base + 1]]},${screenLevel[movie[base + 2]]})`;
+      context.beginPath();
+      context.arc(point.screenX, point.screenY, DOT_RADIUS, 0, Math.PI * 2);
+      context.fill();
+    }
+    context.globalAlpha = 1;
+    previewFrame = requestAnimationFrame(draw);
+  };
+  previewFrame = requestAnimationFrame(draw);
+}
+
+function stopPreview() {
+  if (previewFrame !== null) cancelAnimationFrame(previewFrame);
+  previewFrame = null;
+}
+
+document.getElementById("preview-close").addEventListener("click", () => document.getElementById("preview").close());
+document.getElementById("preview").addEventListener("close", stopPreview);
+
+(async () => {
+  try {
+    await loadTrees();
+  } catch (error) {
+    document.getElementById("tree").replaceChildren(element("div", { class: "note", text: `Панель не ответила: ${error.message}` }));
+    return;
+  }
+  await loadBudget();
+  await loadChat();
+  render();
+  await loadState();
+  const tree = selectedTree();
+  if (tree && tree.job.status === "running") await followJob(tree);
+})();
+</script>
+</body>
+</html>

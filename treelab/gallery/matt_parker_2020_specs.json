@@ -1,0 +1,752 @@
+[
+ {
+  "id": "mp20_plasma",
+  "movie_name": "MP Plasma",
+  "title": "Плазма",
+  "description": "Переливы интерферирующих волн по всему объёму ёлки. По 3dplasma.py, Matt Parker xmastree2020 (MIT)",
+  "spec": {
+   "title": "Плазма",
+   "movie_name": "MP Plasma",
+   "description": "Переливы волн по объёму ёлки",
+   "palette": [
+    {
+     "name": "magenta",
+     "hex": "#ff00c8",
+     "kind": "glow",
+     "brightness": 0.9
+    },
+    {
+     "name": "violet",
+     "hex": "#6a00ff",
+     "kind": "glow",
+     "brightness": 0.8
+    },
+    {
+     "name": "cyan",
+     "hex": "#00c8ff",
+     "kind": "glow",
+     "brightness": 0.85
+    },
+    {
+     "name": "deep",
+     "hex": "#1a0050",
+     "kind": "glow",
+     "brightness": 0.35
+    }
+   ],
+   "scenes": [
+    {
+     "name": "Плазма",
+     "seconds": 24,
+     "background": {
+      "type": "plasma",
+      "colors": [
+       "magenta",
+       "violet",
+       "deep",
+       "cyan"
+      ],
+      "speed": 0.4,
+      "scale": 0.5
+     },
+     "layers": []
+    },
+    {
+     "name": "Плазма крупная",
+     "seconds": 24,
+     "background": {
+      "type": "plasma",
+      "colors": [
+       "cyan",
+       "deep",
+       "magenta",
+       "violet"
+      ],
+      "speed": 0.3,
+      "scale": 0.2
+     },
+     "layers": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "mp20_tetrahedron",
+  "movie_name": "MP Tetrahedron",
+  "title": "Тетраэдр",
+  "description": "Оранжевый тетраэдр вращается сквозь тёмно-фиолетовую ёлку. По xmaslights-tetrahedron.py, Matt Parker (MIT)",
+  "spec": {
+   "title": "Тетраэдр",
+   "movie_name": "MP Tetrahedron",
+   "description": "Тетраэдр вращается сквозь ёлку",
+   "palette": [
+    {
+     "name": "inside",
+     "hex": "#e67300",
+     "kind": "glow",
+     "brightness": 0.95
+    },
+    {
+     "name": "outside",
+     "hex": "#1f004d",
+     "kind": "glow",
+     "brightness": 0.45
+    }
+   ],
+   "scenes": [
+    {
+     "name": "Тетраэдр",
+     "seconds": 32,
+     "background": {
+      "type": "solid",
+      "shape": "tetrahedron",
+      "colors": [
+       "inside",
+       "outside"
+      ],
+      "speed": 0.35,
+      "size": 0.7
+     },
+     "layers": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "mp20_octahedron",
+  "movie_name": "MP Octahedron",
+  "title": "Октаэдр",
+  "description": "Бирюзовый октаэдр вращается в пурпурной ёлке. По 3d_octahedron.py, Matt Parker (MIT)",
+  "spec": {
+   "title": "Октаэдр",
+   "movie_name": "MP Octahedron",
+   "description": "Октаэдр вращается в ёлке",
+   "palette": [
+    {
+     "name": "inside",
+     "hex": "#00e5c8",
+     "kind": "glow",
+     "brightness": 0.9
+    },
+    {
+     "name": "outside",
+     "hex": "#5a0040",
+     "kind": "glow",
+     "brightness": 0.45
+    }
+   ],
+   "scenes": [
+    {
+     "name": "Октаэдр",
+     "seconds": 32,
+     "background": {
+      "type": "solid",
+      "shape": "octahedron",
+      "colors": [
+       "inside",
+       "outside"
+      ],
+      "speed": 0.3,
+      "size": 0.65
+     },
+     "layers": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "mp20_rgb_spheres",
+  "movie_name": "MP RGB Spheres",
+  "title": "RGB-сферы",
+  "description": "Красная, зелёная и синяя оболочки растут из разных точек ёлки и сжимаются обратно. По rgb-spheres.py, Matt Parker (MIT)",
+  "spec": {
+   "title": "RGB-сферы",
+   "movie_name": "MP RGB Spheres",
+   "description": "Три цветные оболочки растут и сжимаются",
+   "palette": [
+    {
+     "name": "red",
+     "hex": "#ff0000",
+     "kind": "glow",
+     "brightness": 1.0
+    },
+    {
+     "name": "green",
+     "hex": "#00ff00",
+     "kind": "glow",
+     "brightness": 1.0
+    },
+    {
+     "name": "blue",
+     "hex": "#0040ff",
+     "kind": "glow",
+     "brightness": 1.0
+    },
+    {
+     "name": "dark",
+     "hex": "#000000",
+     "kind": "glow",
+     "brightness": 0.0
+    }
+   ],
+   "scenes": [
+    {
+     "name": "Сферы",
+     "seconds": 40,
+     "background": {
+      "type": "gradient",
+      "stops": [
+       [
+        0,
+        "dark"
+       ],
+       [
+        1,
+        "dark"
+       ]
+      ],
+      "texture": 0
+     },
+     "layers": [
+      {
+       "type": "spheres",
+       "colors": [
+        "red",
+        "green",
+        "blue"
+       ],
+       "count": 3,
+       "speed": 0.45,
+       "width": 0.5
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mp20_lightning",
+  "movie_name": "MP Lightning",
+  "title": "Молнии",
+  "description": "Ветвистые молнии бьют сверху вниз по ночной ёлке. По lightning.py, Matt Parker (MIT)",
+  "spec": {
+   "title": "Молнии",
+   "movie_name": "MP Lightning",
+   "description": "Молнии по ночной ёлке",
+   "palette": [
+    {
+     "name": "night",
+     "hex": "#0a1440",
+     "kind": "glow",
+     "brightness": 0.25
+    },
+    {
+     "name": "storm",
+     "hex": "#24104a",
+     "kind": "glow",
+     "brightness": 0.3
+    },
+    {
+     "name": "bolt",
+     "hex": "#dfe8ff",
+     "kind": "white",
+     "brightness": 1.0
+    },
+    {
+     "name": "violet_bolt",
+     "hex": "#b080ff",
+     "kind": "glow",
+     "brightness": 1.0
+    }
+   ],
+   "scenes": [
+    {
+     "name": "Гроза",
+     "seconds": 20,
+     "background": {
+      "type": "gradient",
+      "stops": [
+       [
+        0,
+        "storm"
+       ],
+       [
+        1,
+        "night"
+       ]
+      ],
+      "texture": 0.5,
+      "texture_speed": 0.5
+     },
+     "layers": [
+      {
+       "type": "lightning",
+       "color": "bolt",
+       "rate": 0.55
+      }
+     ]
+    },
+    {
+     "name": "Фиолетовая гроза",
+     "seconds": 20,
+     "background": {
+      "type": "gradient",
+      "stops": [
+       [
+        0,
+        "night"
+       ],
+       [
+        1,
+        "storm"
+       ]
+      ],
+      "texture": 0.5,
+      "texture_speed": 0.5
+     },
+     "layers": [
+      {
+       "type": "lightning",
+       "color": "violet_bolt",
+       "rate": 0.45
+      },
+      {
+       "type": "lightning",
+       "color": "bolt",
+       "rate": 0.2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mp20_contagion",
+  "movie_name": "MP Contagion",
+  "title": "Заражение",
+  "description": "Цвет расползается от диода к соседям, вспыхивает и оседает; три волны разных цветов. По xmaslights-contagion.py, Matt Parker (MIT)",
+  "spec": {
+   "title": "Заражение",
+   "movie_name": "MP Contagion",
+   "description": "Цвет расползается по ёлке",
+   "palette": [
+    {
+     "name": "dim",
+     "hex": "#0a0a0a",
+     "kind": "white",
+     "brightness": 0.15
+    },
+    {
+     "name": "green",
+     "hex": "#00ff60",
+     "kind": "glow",
+     "brightness": 1.0
+    },
+    {
+     "name": "green_after",
+     "hex": "#005020",
+     "kind": "glow",
+     "brightness": 0.45
+    },
+    {
+     "name": "magenta",
+     "hex": "#ff00b0",
+     "kind": "glow",
+     "brightness": 1.0
+    },
+    {
+     "name": "magenta_after",
+     "hex": "#500038",
+     "kind": "glow",
+     "brightness": 0.45
+    },
+    {
+     "name": "amber",
+     "hex": "#ffa000",
+     "kind": "glow",
+     "brightness": 1.0
+    },
+    {
+     "name": "amber_after",
+     "hex": "#503000",
+     "kind": "glow",
+     "brightness": 0.45
+    }
+   ],
+   "scenes": [
+    {
+     "name": "Зелёная волна",
+     "seconds": 16,
+     "background": {
+      "type": "gradient",
+      "stops": [
+       [
+        0,
+        "dim"
+       ],
+       [
+        1,
+        "dim"
+       ]
+      ],
+      "texture": 0
+     },
+     "layers": [
+      {
+       "type": "contagion",
+       "color": "green",
+       "recovered_color": "green_after",
+       "count": 1,
+       "speed": 0.5
+      }
+     ]
+    },
+    {
+     "name": "Пурпурная волна",
+     "seconds": 16,
+     "background": {
+      "type": "gradient",
+      "stops": [
+       [
+        0,
+        "dim"
+       ],
+       [
+        1,
+        "dim"
+       ]
+      ],
+      "texture": 0
+     },
+     "layers": [
+      {
+       "type": "contagion",
+       "color": "magenta",
+       "recovered_color": "magenta_after",
+       "count": 2,
+       "speed": 0.55
+      }
+     ]
+    },
+    {
+     "name": "Янтарная волна",
+     "seconds": 16,
+     "background": {
+      "type": "gradient",
+      "stops": [
+       [
+        0,
+        "dim"
+       ],
+       [
+        1,
+        "dim"
+       ]
+      ],
+      "texture": 0
+     },
+     "layers": [
+      {
+       "type": "contagion",
+       "color": "amber",
+       "recovered_color": "amber_after",
+       "count": 1,
+       "speed": 0.45
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mp20_fire",
+  "movie_name": "MP Fire 3D",
+  "title": "Огонь 3D",
+  "description": "Пламя поднимается по всему объёму ёлки. По 3dfire.py, Matt Parker (MIT)",
+  "spec": {
+   "title": "Огонь 3D",
+   "movie_name": "MP Fire 3D",
+   "description": "Объёмное пламя",
+   "palette": [
+    {
+     "name": "soot",
+     "hex": "#100000",
+     "kind": "glow",
+     "brightness": 0.08
+    },
+    {
+     "name": "red",
+     "hex": "#ff0800",
+     "kind": "glow",
+     "brightness": 0.8
+    },
+    {
+     "name": "orange",
+     "hex": "#ff5a00",
+     "kind": "glow",
+     "brightness": 0.95
+    },
+    {
+     "name": "yellow",
+     "hex": "#ffa800",
+     "kind": "glow",
+     "brightness": 1.0
+    }
+   ],
+   "scenes": [
+    {
+     "name": "Огонь",
+     "seconds": 32,
+     "background": {
+      "type": "flow",
+      "colors": [
+       "soot",
+       "red",
+       "orange",
+       "yellow"
+      ],
+      "direction": "up",
+      "speed": 0.55,
+      "scale": 0.6
+     },
+     "layers": [
+      {
+       "type": "particles",
+       "color": "yellow",
+       "direction": "up",
+       "density": 0.3,
+       "speed": 0.6,
+       "size": 0.2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mp20_rainbow_rings",
+  "movie_name": "MP Rbw Rings",
+  "title": "Радужные кольца",
+  "description": "Цветные кольца поднимаются одно за другим. По rainbow_rings.py, Matt Parker (MIT)",
+  "spec": {
+   "title": "Радужные кольца",
+   "movie_name": "MP Rbw Rings",
+   "description": "Радужные кольца",
+   "palette": [
+    {
+     "name": "dark",
+     "hex": "#000000",
+     "kind": "glow",
+     "brightness": 0.0
+    },
+    {
+     "name": "red",
+     "hex": "#ff0000",
+     "kind": "glow"
+    },
+    {
+     "name": "yellow",
+     "hex": "#ffc000",
+     "kind": "glow"
+    },
+    {
+     "name": "green",
+     "hex": "#00ff20",
+     "kind": "glow"
+    },
+    {
+     "name": "blue",
+     "hex": "#0030ff",
+     "kind": "glow"
+    },
+    {
+     "name": "violet",
+     "hex": "#a000ff",
+     "kind": "glow"
+    }
+   ],
+   "scenes": [
+    {
+     "name": "Кольца",
+     "seconds": 32,
+     "background": {
+      "type": "gradient",
+      "stops": [
+       [
+        0,
+        "dark"
+       ]
+      ],
+      "texture": 0
+     },
+     "layers": [
+      {
+       "type": "rings",
+       "color": "red",
+       "count": 1,
+       "motion": "rise",
+       "speed": 0.35,
+       "width": 0.6
+      },
+      {
+       "type": "rings",
+       "color": "yellow",
+       "count": 1,
+       "motion": "rise",
+       "speed": 0.45,
+       "width": 0.6
+      },
+      {
+       "type": "rings",
+       "color": "green",
+       "count": 1,
+       "motion": "rise",
+       "speed": 0.55,
+       "width": 0.6
+      },
+      {
+       "type": "rings",
+       "color": "blue",
+       "count": 1,
+       "motion": "rise",
+       "speed": 0.4,
+       "width": 0.6
+      },
+      {
+       "type": "rings",
+       "color": "violet",
+       "count": 1,
+       "motion": "rise",
+       "speed": 0.5,
+       "width": 0.6
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mp20_colour_waves",
+  "movie_name": "MP Waves",
+  "title": "Цветные волны",
+  "description": "Волны разных цветов пробегают по ёлке навстречу друг другу. По colour-waves.py, Matt Parker (MIT)",
+  "spec": {
+   "title": "Цветные волны",
+   "movie_name": "MP Waves",
+   "description": "Цветные волны",
+   "palette": [
+    {
+     "name": "base",
+     "hex": "#0a0020",
+     "kind": "glow",
+     "brightness": 0.15
+    },
+    {
+     "name": "pink",
+     "hex": "#ff0090",
+     "kind": "glow"
+    },
+    {
+     "name": "cyan",
+     "hex": "#00e0ff",
+     "kind": "glow"
+    },
+    {
+     "name": "lime",
+     "hex": "#80ff00",
+     "kind": "glow"
+    }
+   ],
+   "scenes": [
+    {
+     "name": "Волны",
+     "seconds": 32,
+     "background": {
+      "type": "gradient",
+      "stops": [
+       [
+        0,
+        "base"
+       ]
+      ],
+      "texture": 0.3
+     },
+     "layers": [
+      {
+       "type": "wave",
+       "color": "pink",
+       "direction": "up",
+       "speed": 0.4,
+       "width": 0.5,
+       "strength": 0.9
+      },
+      {
+       "type": "wave",
+       "color": "cyan",
+       "direction": "down",
+       "speed": 0.3,
+       "width": 0.5,
+       "strength": 0.9
+      },
+      {
+       "type": "wave",
+       "color": "lime",
+       "direction": "up",
+       "speed": 0.2,
+       "width": 0.35,
+       "strength": 0.7
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "mp20_spin",
+  "movie_name": "MP Spin",
+  "title": "Вращение",
+  "description": "Две цветные половины вращаются вокруг ствола. По xmaslights-spin.py, Matt Parker (MIT)",
+  "spec": {
+   "title": "Вращение",
+   "movie_name": "MP Spin",
+   "description": "Вращение двух цветов",
+   "palette": [
+    {
+     "name": "magenta",
+     "hex": "#ff00c0",
+     "kind": "glow"
+    },
+    {
+     "name": "dark",
+     "hex": "#050010",
+     "kind": "glow",
+     "brightness": 0.1
+    },
+    {
+     "name": "cyan",
+     "hex": "#00d0ff",
+     "kind": "glow"
+    }
+   ],
+   "scenes": [
+    {
+     "name": "Вращение",
+     "seconds": 32,
+     "background": {
+      "type": "spin",
+      "colors": [
+       "magenta",
+       "dark",
+       "cyan",
+       "dark"
+      ],
+      "speed": 0.55,
+      "tilt": 0.1,
+      "direction": "cw"
+     },
+     "layers": []
+    }
+   ]
+  }
+ }
+]

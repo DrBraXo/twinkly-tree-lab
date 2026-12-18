@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+# Movies are made for one tree's LED map; render your own with treelab.tools.render_library.
+*.bin
+# Your trees, their maps, rendered libraries, chat drafts and generated effects.
+trees.json
+layout.json
+/trees/
+/drafts/
+/generated/
+*.key
+usage.jsonl
+.DS_Store

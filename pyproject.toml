@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twinkly-tree-lab"
+version = "0.1.0"
+description = "3D light effects for Twinkly Christmas trees and garlands: an effect engine, ready effects, a web remote and an optional AI effect designer"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Alexander (DrBraXo)" }]
+keywords = ["twinkly", "xled", "christmas tree", "christmas lights", "garland", "led", "led animation", "3d led mapping", "xmas"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Home Automation",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pictures = ["Pillow>=9"]
+
+[project.urls]
+Homepage = "https://github.com/DrBraXo/twinkly-tree-lab"
+
+[tool.setuptools.packages.find]
+include = ["treelab*"]
+
+[tool.setuptools.package-data]
+"treelab.gallery" = ["*.json"]
+"treelab.panel" = ["static/*"]
